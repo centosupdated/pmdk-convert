@@ -1,24 +1,25 @@
-%global upstreamversion 1.5.1
-
 Name:		pmdk-convert
-Version:	1.5.1
-Release:	2%{?dist}
+Version:	1.7
+Release:	1%{?dist}
 Summary:	Conversion tool for PMDK pools
 # Note: utils/cstyle is CDDL licensed. It's only used during development and it's NOT part of the binary RPM.
 License:	BSD
 URL:		https://github.com/pmem/pmdk-convert
 
-Source0:	https://github.com/pmem/%{name}/archive/%{upstreamversion}.tar.gz#/%{name}-%{upstreamversion}.tar.gz
+Source0:	https://github.com/pmem/%{name}/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:	https://github.com/pmem/pmdk/archive/1.0.tar.gz#/nvml-1.0.tar.gz
 Source2:	https://github.com/pmem/pmdk/archive/1.1.tar.gz#/nvml-1.1.tar.gz
-Source3:	https://github.com/pmem/pmdk/archive/1.2.3.tar.gz#/nvml-1.2.3.tar.gz
-Source4:	https://github.com/pmem/pmdk/archive/1.3.1.tar.gz#/nvml-1.3.1.tar.gz
-Source5:	https://github.com/pmem/pmdk/archive/1.4.2.tar.gz#/nvml-1.4.2.tar.gz
-Source6:	https://github.com/pmem/pmdk/archive/1.5.1.tar.gz#/nvml-1.5.1.tar.gz
+Source3:	https://github.com/pmem/pmdk/releases/download/1.2.4/pmdk-1.2.4.tar.gz
+Source4:	https://github.com/pmem/pmdk/releases/download/1.3.3/pmdk-1.3.3.tar.gz
+Source5:	https://github.com/pmem/pmdk/releases/download/1.4.3/pmdk-1.4.3.tar.gz
+Source6:	https://github.com/pmem/pmdk/releases/download/1.5.2/pmdk-1.5.2.tar.gz
+Source7:	https://github.com/pmem/pmdk/releases/download/1.6.1/pmdk-1.6.1.tar.gz
+Source8:	https://github.com/pmem/pmdk/releases/download/1.7/pmdk-1.7.tar.gz
 
 BuildRequires:	cmake >= 3.3
 BuildRequires:	glibc-devel
 BuildRequires:	gcc
+BuildRequires:	gcc-c++
 BuildRequires:	gdb
 
 # PMDK is currently available only on x86_64
@@ -39,6 +40,7 @@ conversion and this tool supports only those kind of pools.
 %{_libdir}/pmdk-convert/pmemobj_convert_v3.so
 %{_libdir}/pmdk-convert/pmemobj_convert_v4.so
 %{_libdir}/pmdk-convert/pmemobj_convert_v5.so
+%{_libdir}/pmdk-convert/pmemobj_convert_v6.so
 
 %license LICENSE
 
@@ -46,12 +48,14 @@ conversion and this tool supports only those kind of pools.
 
 %prep
 %setup -q
-cp %{S:1} .
-cp %{S:2} .
-cp %{S:3} .
-cp %{S:4} .
-cp %{S:5} .
-cp %{S:6} .
+cp %{S:1} 1.0.tar.gz
+cp %{S:2} 1.1.tar.gz
+cp %{S:3} 1.2.4.tar.gz
+cp %{S:4} 1.3.3.tar.gz
+cp %{S:5} 1.4.3.tar.gz
+cp %{S:6} 1.5.2.tar.gz
+cp %{S:7} 1.6.1.tar.gz
+cp %{S:8} 1.7.tar.gz
 
 %build
 mkdir build
@@ -73,6 +77,10 @@ ctest -V
 %endif
 
 %changelog
+* Mon Nov  4 2019 Jeff Moyer <jmoyer@redhat.com> - 1.7-1.el7
+- Update to version 1.7
+- Resolves: rhbz#1768626
+
 * Wed Jun 19 2019 Jeff Moyer <jmoyer@redhat.com> - 1.5.1-2.el8
 - Bump release number and re-build to trigger gating tests
 - Related: rhbz#1659658
